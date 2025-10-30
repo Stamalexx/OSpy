@@ -2,7 +2,12 @@ import os
 
 current_directory = os.getcwd() #gets the current directory of the
 print('Current directory is ' + current_directory)
-os.chdir("file_playground") #changes the current directory 
+
+try:
+    os.chdir("file_playground") #changes the current directory 
+except FileNotFoundError:
+    print("Change to the OSpy directory")
+
 current_directory = os.getcwd()
 print('Changed directory is ' + current_directory)
 print(os.listdir()) #lists the directory in the folder - currently empty
@@ -24,3 +29,5 @@ os.removedirs('tobe_removed/tobe_removed_2') # removes directories
 print("tobe_removed directories removed, Current directories " + str(os.listdir()))
 
 
+
+print(os.path.join(current_directory, "file_playground","mdir_test")) #joins all to a file path format with (/)
