@@ -13,7 +13,8 @@ print("Use it with your own risk!!")
 print("Enter !help for help")
 
 while (is_on):
-    user_input = input("Enter your command: ")
+    user_input = input("Enter your command: ").lower()
+    
     if user_input == "stop":
         is_on = False
     elif user_input == "osinfo":
