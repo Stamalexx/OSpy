@@ -91,7 +91,7 @@ def get_environment_secrets():
     Spies on environment variables, which often contain user names, 
     paths, and sometimes even API keys or passwords.
     """
-    print("\n--- 🤫 Environment Secrets (os.environ) ---")
+    print("\n--- Environment Secrets (os.environ) ---")
     
     # os.environ is a dictionary of all environment variables
     env_vars = os.environ
@@ -168,7 +168,7 @@ def spy_on_file_metadata(filepath):
     except OSError as e:
         print(f"  ERROR: Cannot access file. {e}")
 
-def run_system_command(command):
+def run_system_command():
     """
     Uses os.system to run a shell command.
     This is the most powerful "spy" tool, as it can run
@@ -177,7 +177,16 @@ def run_system_command(command):
     WARNING: Never run this with input from an untrusted user.
              It's a major security risk (command injection).
     """
-    print(f"\n--- ⚡ Running System Command: '{command}' ---")
+    print("Entering cmd mode")
+    print("Enter exit to exit")
+    cmd_is_on = True
+    while(cmd_is_on):
+        cmd_user_input = input("Enter your command: ").lower()
+        if cmd_user_input == "exit":
+            print("Exiting cmd")
+            cmd_is_on = False
+        else:
+            os.system(cmd_user_input) # os.system executes the command in a subshell
     
-    # os.system executes the command in a subshell
-    os.system(command)
+
+    

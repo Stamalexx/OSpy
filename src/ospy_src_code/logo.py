@@ -2,5 +2,8 @@ import os
 
 
 def printLogo():
-    with open("files/logo.txt") as file:
-        print(file.read())
+    try:
+        with open("files/logo.txt") as file:
+            print(file.read())
+    except FileNotFoundError:
+        print("Error cannot find the logo file. CD to OSpy")
