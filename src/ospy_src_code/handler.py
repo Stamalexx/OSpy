@@ -1,4 +1,3 @@
-import os
 from ospy_src_code import logo, scanner, crude
 
 # --- 1. Handler Functions ---

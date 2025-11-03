@@ -3,7 +3,6 @@ import os
 def create_file(filepath, content=""):
     """
     (C)reates a new file with content.
-    This is the "crude" way using os.open, os.write, and os.close.
     """
     print(f"CREATE File:   '{filepath}'")
     try:
@@ -20,7 +19,6 @@ def create_file(filepath, content=""):
         # Write the bytes to the file descriptor
         bytes_written = os.write(file_descriptor, content_bytes)
         
-        # Always close the file descriptor!
         os.close(file_descriptor)
         
         print(f" -> Success. Wrote {bytes_written} bytes.")
@@ -51,7 +49,6 @@ def create_directory(dir_path):
 def read_file(filepath):
     """
     (R)eads all content from a file.
-    This is the "crude" way.
     """
     print(f"READ File:     '{filepath}'")
     try:
@@ -80,8 +77,6 @@ def read_file(filepath):
     except OSError as e:
         print(f" -> ERROR reading file: {e}")
 
-
-
 # --- 4. DELETE Operations ---
 
 def delete_file(filepath):
@@ -108,5 +103,5 @@ def delete_directory(dir_path):
     except FileNotFoundError:
         print(" -> ERROR: Directory not found.")
     except OSError as e:
-        # Most common error: "Directory not empty"
+        # "Directory not empty"
         print(f" -> ERROR deleting directory: {e}")
