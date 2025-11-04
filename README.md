@@ -1,47 +1,15 @@
 # OSpy
+
+OSpy is a simple, interactive command-line (CLI) tool written in Python. It provides a basic shell interface for "spying" on your operating system, gathering system information, and performing fundamental file system operations.
+
+It is designed as a lightweight, educational tool to demonstrate direct OS interaction, low-level file I/O, and command dispatching in Python.
+
+## Features
+* **System Info:** Get basic OS and user information.
+* **File System Navigation:** List directories and search for files.
+* **File Metadata:** "Spy" on file metadata (size, creation/modification times, etc.).
+* **Native Shell Access:** Run native shell commands (like `ls`, `dir`, `ipconfig`) directly from the tool.
+* **File/Directory CRUD:** Perform basic Create, Read, and Delete operations on files and directories.
+* **Interactive Shell:** A simple REPL (Read-Eval-Print Loop) interface that runs until you type `stop`.
+
 A project for an assignment for my MSc
-
-
-
-
-
-
-
-
-
-os.stat
-# st_mode
-# File mode: file type and file mode bits (permissions).
-
-# st_ino
-# Platform dependent, but if non-zero, uniquely identifies the file for a given value of st_dev. Typically:
-
-# the inode number on Unix,
-
-# the file index on Windows
-
-# st_dev
-# Identifier of the device on which this file resides.
-
-# st_nlink
-# Number of hard links.
-
-# st_uid
-# User identifier of the file owner.
-
-# st_gid
-# Group identifier of the file owner.
-
-# st_size
-# Size of the file in bytes, if it is a regular file or a symbolic link. The size of a symbolic link is the length of the pathname it contains, without a terminating null byte.
-
-# Timestamps:
-
-# st_atime
-# Time of most recent access expressed in seconds.
-
-# st_mtime
-# Time of most recent content modification expressed in seconds.
-
-# st_ctime
-# Time of most recent metadata change expressed in seconds.
